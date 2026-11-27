@@ -1,5 +1,7 @@
 .build/
 dist/
+/output/
+xcuserdata/
 .DS_Store
 
 
