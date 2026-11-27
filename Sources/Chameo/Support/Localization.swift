@@ -183,12 +183,14 @@ enum L10n {
         ) {
             return bundle
         }
+#if SWIFT_PACKAGE
         if let bundle = localizedBundle(
             in: Bundle.module,
             localization: localization
         ) {
             return bundle
         }
+#endif
         return Bundle.main
     }
 

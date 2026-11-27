@@ -1,5 +1,9 @@
 import AVFoundation
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import CoreImage
 import Photos
 
@@ -101,6 +105,7 @@ enum TimelapseService {
 
         let outputSettings: [String: Any] = [
             AVVideoCodecKey: AVVideoCodecType.h264,
+            AVVideoCompressionPropertiesKey: [AVVideoExpectedSourceFrameRateKey: Int(framesPerSecond)],
             AVVideoWidthKey: Int(videoSize.width),
             AVVideoHeightKey: Int(videoSize.height)
         ]
@@ -110,6 +115,7 @@ enum TimelapseService {
 
         let writerInput = AVAssetWriterInput(mediaType: .video, outputSettings: outputSettings)
         writerInput.expectsMediaDataInRealTime = false
+        writerInput.mediaTimeScale = framesPerSecond
 
         let pixelBufferAttributes: [String: Any] = [
             kCVPixelBufferPixelFormatTypeKey as String: Int(kCVPixelFormatType_32BGRA),
@@ -236,6 +242,12 @@ enum TimelapseService {
                         return
                     }
 
+#if os(iOS)
+                    guard let ci = CIImage(image: image), let cgImage = imageContext.createCGImage(ci, from: ci.extent) else {
+                        requestState.resume(throwing: TimelapseError.imageUnavailable)
+                        return
+                    }
+#else
                     var proposedRect = CGRect(origin: .zero, size: image.size)
                     guard let cgImage = image.cgImage(
                         forProposedRect: &proposedRect,
@@ -246,6 +258,7 @@ enum TimelapseService {
                         return
                     }
 
+#endif
                     requestState.resume(returning: cgImage)
                 }
                 requestState.setRequestID(requestID, imageManager: imageManager)

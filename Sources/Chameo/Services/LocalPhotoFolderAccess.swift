@@ -8,7 +8,11 @@ struct LocalPhotoFolder: Codable, Equatable, Sendable, Identifiable {
 }
 
 struct LocalPhotoConfiguration: Codable, Equatable, Sendable {
+    #if os(iOS)
+    var isEnabled = false
+    #else
     var isEnabled = true
+    #endif
     var activeFolderID: UUID?
     var folders: [LocalPhotoFolder] = []
 
@@ -31,12 +35,21 @@ protocol LocalPhotoFolderAccess: Sendable {
 
 struct SecurityScopedPhotoFolderAccess: LocalPhotoFolderAccess {
     func bookmark(for url: URL) throws -> Data {
-        try url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil)
+#if os(iOS)
+        return try url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
+#else
+        return try url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil)
+#endif
     }
 
     func resolve(_ bookmark: Data) throws -> ResolvedLocalPhotoFolder {
         var stale = false
-        let url = try URL(resolvingBookmarkData: bookmark, options: [.withSecurityScope, .withoutUI],
+#if os(iOS)
+        let options: URL.BookmarkResolutionOptions = [.withoutUI]
+#else
+        let options: URL.BookmarkResolutionOptions = [.withSecurityScope, .withoutUI]
+#endif
+        let url = try URL(resolvingBookmarkData: bookmark, options: options,
                           relativeTo: nil, bookmarkDataIsStale: &stale)
         return ResolvedLocalPhotoFolder(url: url, isStale: stale)
     }

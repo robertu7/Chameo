@@ -1,0 +1,137 @@
+name: Chameo
+options:
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  ChameoCore:
+    path: ../../Packages/ChameoCore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CHAMEO_APP_ID: com.robertu.Chameo.iPhoneTest
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Chameo:
+    type: application
+    platform: iOS
+    sources:
+      - Chameo
+      - path: ../../Sources/Chameo/Resources/Onboarding/onboarding-portrait.png
+        buildPhase: resources
+      - path: ../../Sources/Chameo/Resources/Onboarding/onboarding-story.png
+        buildPhase: resources
+      - Shared
+      - path: ../../Sources/Chameo/Support/AppPreferences.swift
+      - path: ../../Sources/Chameo/Support/AppDistribution.swift
+      - path: ../../Sources/Chameo/Support/Localization.swift
+      - path: ../../Sources/Chameo/Views/CalendarDayIndicator.swift
+      - path: ../../Sources/Chameo/Models/LiveFramingGuidance.swift
+      - path: ../../Sources/Chameo/Models/SelfieCountdown.swift
+      - path: ../../Sources/Chameo/Models/ReminderRepeat.swift
+      - path: ../../Sources/Chameo/Models/ReminderSchedule.swift
+      - path: ../../Sources/Chameo/Models/ReminderNotificationPlan.swift
+      - path: ../../Sources/Chameo/Models/ChameoAsset.swift
+      - path: ../../Sources/Chameo/Models/TimelapseSelection.swift
+      - path: ../../Sources/Chameo/Models/TimelapseExportOptions.swift
+      - path: ../../Sources/Chameo/Models/TimelapseProgress.swift
+      - path: ../../Sources/Chameo/Services/FaceAlignmentService.swift
+      - path: ../../Sources/Chameo/Services/FaceCaptureQualityService.swift
+      - path: ../../Sources/Chameo/Services/CaptureQualityHistoryStore.swift
+      - path: ../../Sources/Chameo/Services/LiveFramingAnalyzer.swift
+      - path: ../../Sources/Chameo/Services/LocationService.swift
+      - path: ../../Sources/Chameo/Services/ReminderService.swift
+      - path: ../../Sources/Chameo/Services/ReminderNotificationCenter.swift
+      - path: ../../Sources/Chameo/Services/TimelapseService.swift
+      - path: ../../Sources/Chameo/Services/TimelapseImageRequestState.swift
+      - path: ../../Sources/Chameo/Services/TimelapseWriterCompletion.swift
+      - path: ../../Sources/Chameo/Services/TimelapsePhotoLoader.swift
+      - path: ../../Sources/Chameo/Services/PhotoOriginalRequestState.swift
+      - path: ../../Sources/Chameo/Services/LocalPhotoFolderAccess.swift
+      - path: ../../Sources/Chameo/Services/LocalPhotoDestination.swift
+      - path: ../../Sources/Chameo/Stores/LocalPhotoStore.swift
+      - path: ../../Sources/Chameo/Resources/Localization
+        buildPhase: resources
+    dependencies:
+      - package: ChameoCore
+      - target: ChameoWidget
+    info:
+      path: Chameo/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [chameo-phone]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: $(CHAMEO_APP_ID)
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Chameo
+        INFOPLIST_KEY_NSCameraUsageDescription: Take a selfie for your Chameo album.
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Save your selfies and show your Chameo album by day.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Add your location to saved photos when you enable location tagging.
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+  ChameoWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+      - path: ../../Sources/Chameo/Resources/Localization
+        buildPhase: resources
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        keychain-access-groups: ["$(AppIdentifierPrefix)$(CHAMEO_APP_ID)"]
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: $(CHAMEO_APP_ID).widget
+        SKIP_INSTALL: YES
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+  ChameoCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [../../Packages/ChameoCore/Tests/ChameoCoreTests]
+    dependencies:
+      - package: ChameoCore
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: com.robertu.Chameo.iPhoneCoreTests
+        GENERATE_INFOPLIST_FILE: YES
+  ChameoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Tests
+      - path: ../../Sources/Chameo/Resources/Onboarding/onboarding-portrait.png
+        buildPhase: resources
+    dependencies:
+      - target: Chameo
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: com.robertu.Chameo.iPhoneUITests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Chameo:
+    build:
+      targets:
+        Chameo: all
+    test:
+      targets: [ChameoCoreTests, ChameoUITests]

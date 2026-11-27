@@ -36,3 +36,21 @@ jobs:
 
       - name: Validate release bundle
         run: ./script/verify_app_bundle.sh dist/Chameo.app
+
+  iphone:
+    name: Test shared rules and iPhone trial
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Test ChameoCore
+        run: swift test --package-path Packages/ChameoCore
+      - name: Test the iPhone app on an installed simulator
+        run: |
+          simulator_id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(device["udid"] for runtime in sorted(devices, reverse=True)
+                     if "iOS-" in runtime and int(runtime.split("iOS-")[1].split("-")[0]) >= 18
+                     for device in devices[runtime] if device["name"].startswith("iPhone")))')
+          xcodebuild -project Apps/iOS/Chameo.xcodeproj -scheme Chameo \
+            -destination "id=$simulator_id" -parallel-testing-enabled NO test

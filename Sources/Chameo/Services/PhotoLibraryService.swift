@@ -1,3 +1,4 @@
+import ChameoCore
 import AppKit
 import CoreLocation
 import Foundation
@@ -35,9 +36,7 @@ enum PhotoLibraryService {
     }
 
     static func fetchAlbum(named albumName: String) -> PHAssetCollection? {
-        let options = PHFetchOptions()
-        options.predicate = NSPredicate(format: "title = %@", albumName)
-        return PHAssetCollection.fetchAssetCollections(with: .album, subtype: .albumRegular, options: options).firstObject
+        PhotoAlbumCoordinator.findAlbum(named: albumName)
     }
 
     static func fetchAlbumNames() async throws -> [String] {
@@ -62,47 +61,21 @@ enum PhotoLibraryService {
 
     static func createAlbum(named albumName: String) async throws -> PHAssetCollection {
         try await ensureAuthorized()
-        return try await albumCoordinator.album(named: normalizedAlbumName(albumName))
+        return try await ensureAlbum(named: albumName)
     }
 
     static func ensureAlbum(named albumName: String) async throws -> PHAssetCollection {
-        try await albumCoordinator.album(named: normalizedAlbumName(albumName))
+        do {
+            return try await albumCoordinator.album(named: normalizedAlbumName(albumName))
+        } catch AlbumWriteError.albumUnavailable {
+            throw PhotoLibraryError.albumCreationFailed
+        }
     }
 
-    static func savePhoto(data: Data, albumName: String, location: CLLocation? = nil) async throws -> ChameoAsset {
+    static func savePhoto(data: Data, albumName: String, location: CLLocation? = nil) async throws -> String {
         try await ensureAuthorized()
         let album = try await ensureAlbum(named: normalizedAlbumName(albumName))
-        let temporaryURL = try writeTemporaryJPEG(data)
-
-        defer {
-            try? FileManager.default.removeItem(at: temporaryURL)
-        }
-
-        var assetPlaceholder: PHObjectPlaceholder?
-        try await PHPhotoLibrary.shared().performChanges {
-            guard let albumRequest = PHAssetCollectionChangeRequest(for: album) else {
-                return
-            }
-
-            let assetRequest = PHAssetCreationRequest.forAsset()
-            assetRequest.creationDate = Date()
-            assetRequest.location = location
-            assetRequest.addResource(with: .photo, fileURL: temporaryURL, options: nil)
-
-            guard let placeholder = assetRequest.placeholderForCreatedAsset else {
-                return
-            }
-
-            assetPlaceholder = placeholder
-            albumRequest.addAssets([placeholder] as NSArray)
-        }
-
-        guard let localIdentifier = assetPlaceholder?.localIdentifier,
-              let asset = PHAsset.fetchAssets(withLocalIdentifiers: [localIdentifier], options: nil).firstObject else {
-            throw PhotoLibraryError.assetCreationFailed
-        }
-
-        return ChameoAsset(asset: asset)
+        return try await PhotoAlbumCoordinator.insert(data, into: album, location: location)
     }
 
     static func fetchAssets(albumName: String) async throws -> [ChameoAsset] {
@@ -158,14 +131,6 @@ enum PhotoLibraryService {
     static func normalizedAlbumName(_ albumName: String) -> String {
         let trimmed = albumName.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? AppDistribution.current.defaultAlbumName : trimmed
-    }
-
-    private static func writeTemporaryJPEG(_ data: Data) throws -> URL {
-        let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("Chameo-\(UUID().uuidString)")
-            .appendingPathExtension("jpg")
-        try data.write(to: url, options: .atomic)
-        return url
     }
 
     private static func performPhotoLibraryChanges(_ changes: @escaping () -> Void) async throws {

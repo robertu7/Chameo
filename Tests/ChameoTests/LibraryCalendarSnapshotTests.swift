@@ -1,3 +1,4 @@
+import ChameoCore
 import Photos
 import XCTest
 @testable import Chameo

@@ -1,6 +1,10 @@
 # Architecture
 
-Chameo is a SwiftPM macOS app using a small AppKit shell and SwiftUI feature views.
+Chameo has a SwiftPM macOS menu bar executable and a native [iPhone trial target](../Apps/iOS/Chameo.xcodeproj). Both consume [ChameoCore](../Packages/ChameoCore), the local package that owns daily capture status, calendar grids, coalesced album creation and PhotoKit inserts. The hosts own permissions, presentation and image display. The Mac host also owns desktop file copies and Sparkle distribution.
+
+The iPhone target uses a foreground front-camera session, an in-memory review and a dedicated test album. The shared PhotoKit insert returns the committed identifier before either host refreshes its library. [iPhone plan and designs](iphone-plan.md)
+
+The remaining sections describe the Mac host.
 
 ## Runtime Shape
 

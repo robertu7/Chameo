@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import CoreImage
 import Foundation
 import Vision
@@ -112,8 +116,12 @@ enum FaceAlignmentService {
             return nil
         }
 
+#if os(iOS)
+        return UIImage(cgImage: cgImage).jpegData(compressionQuality: 0.92)
+#else
         let bitmap = NSBitmapImageRep(cgImage: cgImage)
         return bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.92])
+#endif
     }
 }
 

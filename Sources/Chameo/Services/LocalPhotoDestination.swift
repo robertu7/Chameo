@@ -3,6 +3,9 @@ import Foundation
 
 enum LocalPhotoDestination {
     static var defaultURL: URL? {
+#if os(iOS)
+        return URL.documentsDirectory.appending(path: "Photos", directoryHint: .isDirectory)
+#else
         // Sandbox home and search-path APIs may point into the container. Resolve
         // the account home without sharing getpwuid's mutable process-wide buffer.
         var account = passwd()
@@ -14,6 +17,7 @@ enum LocalPhotoDestination {
             return folder(in: URL(fileURLWithPath: String(cString: home), isDirectory: true),
                           distribution: AppDistribution.current)
         }
+#endif
     }
 
     static func folder(in home: URL, distribution: AppDistributionConfiguration) -> URL {

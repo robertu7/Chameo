@@ -12,6 +12,7 @@ let package = Package(
         .executable(name: "Chameo", targets: ["Chameo"])
     ],
     dependencies: [
+        .package(path: "Packages/ChameoCore"),
         .package(
             url: "https://github.com/sparkle-project/Sparkle",
             exact: "2.9.4"
@@ -21,6 +22,7 @@ let package = Package(
         .executableTarget(
             name: "Chameo",
             dependencies: [
+                .product(name: "ChameoCore", package: "ChameoCore"),
                 .product(name: "Sparkle", package: "Sparkle")
             ],
             path: "Sources/Chameo",
@@ -40,7 +42,7 @@ let package = Package(
         ),
         .testTarget(
             name: "ChameoTests",
-            dependencies: ["Chameo"],
+            dependencies: ["Chameo", .product(name: "ChameoCore", package: "ChameoCore")],
             path: "Tests/ChameoTests"
         )
     ],

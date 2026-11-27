@@ -27,7 +27,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
 
     func requestCurrentLocation() async -> CLLocation? {
-        let authorized = await ensureAuthorized()
+        let authorized = await requestPermission()
         guard authorized else {
             return nil
         }
@@ -49,9 +49,9 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         }
     }
 
-    private func ensureAuthorized() async -> Bool {
+    func requestPermission() async -> Bool {
         switch manager.authorizationStatus {
-        case .authorizedAlways, .authorizedWhenInUse, .authorized:
+        case .authorizedAlways, .authorizedWhenInUse:
             return true
         case .denied, .restricted:
             return false
@@ -78,7 +78,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         let authorizationStatus = manager.authorizationStatus
         Task { @MainActor in
             switch authorizationStatus {
-            case .authorizedAlways, .authorizedWhenInUse, .authorized:
+            case .authorizedAlways, .authorizedWhenInUse:
                 finishAuthorizationRequest(with: true)
             case .denied, .restricted:
                 finishAuthorizationRequest(with: false)

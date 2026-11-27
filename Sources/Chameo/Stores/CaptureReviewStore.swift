@@ -149,8 +149,12 @@ final class CaptureReviewStore: ObservableObject {
             saveToPhotos: { data in
                 try await PhotoLibraryService.savePhoto(data: data, albumName: albumName, location: location)
             },
-            saveLocally: { data, asset in
-                try await localPhotos.store.saveOriginal(data, source: LocalPhotoSnapshot(asset: asset.asset))
+            saveLocally: { data, identifier in
+                guard await localPhotos.store.settings().isEnabled else { return }
+                guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [identifier], options: nil).firstObject else {
+                    throw PhotoLibraryError.assetCreationFailed
+                }
+                try await localPhotos.store.saveOriginal(data, source: LocalPhotoSnapshot(asset: asset))
             }
         )
         CaptureQualityHistoryStore.recordAccepted(

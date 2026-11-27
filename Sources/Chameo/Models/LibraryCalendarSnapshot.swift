@@ -1,3 +1,4 @@
+import ChameoCore
 import Foundation
 
 final class LibraryCalendarSnapshot {

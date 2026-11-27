@@ -1,0 +1,969 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0301DCB2AD5889E035CCEA6E /* WidgetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D4368F793E2FDCB5BC4E0B /* WidgetStatus.swift */; };
+		14FADF3B3095950DF925AE09 /* ChameoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDA2BDA426DA14AE647008BE /* ChameoUITests.swift */; };
+		199159BB1AC726FA6F95202C /* ReminderSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48DD33CC9DB292027BBE155B /* ReminderSchedule.swift */; };
+		1A2D7DF27B8B5BD24BEA57D3 /* PhoneSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC60F6EB858ED78D9AFA248A /* PhoneSettings.swift */; };
+		1CD296AF4D783C068BF701F8 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = BE337D4B94E61F9BBCFA0F1B /* InfoPlist.strings */; };
+		223674B965ED5B7FDA7543FD /* CalendarDayIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75533321378984CB9099B34A /* CalendarDayIndicator.swift */; };
+		247BD67E862520663F73AC77 /* CaptureQualityHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E78050C4F1F98BAE276070AD /* CaptureQualityHistoryStore.swift */; };
+		2508E84F1CC8FDFE0FC09451 /* LiveFramingAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F9AD6F3BB86C3293701B6C8 /* LiveFramingAnalyzer.swift */; };
+		2666A231DAE66ADA5B489E5A /* ReminderNotificationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED14D8F9780C8E226CFF18B1 /* ReminderNotificationPlan.swift */; };
+		29D8356A9EC0ED7BCA28B6F2 /* PhoneReminderSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B16497EA3625EEAFA832038D /* PhoneReminderSettings.swift */; };
+		2F313D304FD14CCF97894181 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FE3E5C37D2740F10B27B61 /* AppPreferences.swift */; };
+		4670E5CFABFC32C07985331A /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E915C2499C1D1BDF880D3ADD /* LocationService.swift */; };
+		4CF1B482186FC690B211019F /* SelfieCountdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25936AFD9D8002063622676C /* SelfieCountdown.swift */; };
+		50D7C22EE135D3C6A27A2D35 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C83ADF37A1CADF1542E914F2 /* Assets.xcassets */; };
+		532723AFBDECA884D5FD9F79 /* Camera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346CB2F65181580626252DA0 /* Camera.swift */; };
+		5700A8CA0367A0CAE88E7604 /* LocalPhotoDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B7D7F0786182EFC1000FF4 /* LocalPhotoDestination.swift */; };
+		5CE5BE901ADE724F259B2438 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D32738E3AB020CF6503B07B5 /* Localizable.strings */; };
+		66041C9AC41552F93A861596 /* AppDistribution.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2E5F9E57525570308349E3 /* AppDistribution.swift */; };
+		6B9D8148A491293221162879 /* LocalPhotoFolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A61D1447D53C7CFA4A85144C /* LocalPhotoFolderAccess.swift */; };
+		6DEC3C4DABC109933D47DCB4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = BE337D4B94E61F9BBCFA0F1B /* InfoPlist.strings */; };
+		761FDCFFD94DD800E0D72DB1 /* ReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C7A1ECBE77F1404C7AAB12 /* ReminderService.swift */; };
+		7E6F9AB31F963CF75CB45F7C /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D32738E3AB020CF6503B07B5 /* Localizable.strings */; };
+		83ACAE75B655863E437F94E1 /* LiveFramingGuidance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E1772A29F1996BE8FBD25C /* LiveFramingGuidance.swift */; };
+		84E6B17EB491E7D2D3E8717D /* TimelapseProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECE00F163B68ED1F6A1013A /* TimelapseProgress.swift */; };
+		8E95B4AF54FB6C2BD1D7CFFF /* ChameoWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CBE83094622F7AA9991BD139 /* ChameoWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8EDCEEC209DE41A13181790C /* onboarding-portrait.png in Resources */ = {isa = PBXBuildFile; fileRef = C1E1991A8BCC70BC07156D07 /* onboarding-portrait.png */; };
+		9388AB0C689742305999133E /* ChameoAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5EEEC10C01743E9D72AC13B /* ChameoAsset.swift */; };
+		949DBEB5CF5058D916703E19 /* PhoneOnboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0213EB65E2692BF2E472DA /* PhoneOnboarding.swift */; };
+		9863CDA75844FCAF14A7586E /* PhotoOriginalRequestState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6E172BB0E8680A3C12A633 /* PhotoOriginalRequestState.swift */; };
+		999739B5BEC053D8F5BE9DA9 /* LocalPhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F31CCB68F0142E145145043 /* LocalPhotoStore.swift */; };
+		9A085731B5C4C76897B5AEE3 /* TimelapseExportOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8312F416E3D3D5667385D60A /* TimelapseExportOptions.swift */; };
+		ABCDA6D33B577E1F3647EB12 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DEB63F7386BD80940180CD5 /* Library.swift */; };
+		B1E73DE4D36E567A67BC5B8B /* DailyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE99F34D5B523FB9881C95B0 /* DailyWidget.swift */; };
+		B2B0D6873DE0937D7014CE4D /* TimelapseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43835FE04CE43BAF5F997413 /* TimelapseService.swift */; };
+		BE17F0EE804A2C220D124089 /* onboarding-story.png in Resources */ = {isa = PBXBuildFile; fileRef = 50C7CC06E504951E62405FE6 /* onboarding-story.png */; };
+		BF4DD7E5A594E6F243A81329 /* FaceAlignmentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7683D591471D557A546C901F /* FaceAlignmentService.swift */; };
+		C87D3A4A18B3E123D7CDFEB0 /* ChameoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9CFEEB779B6490E97ECEBC5E /* ChameoCore */; };
+		C9813FAB09C63E6363B5C982 /* ReminderNotificationCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB26CA494AC4BAF55EAB613 /* ReminderNotificationCenter.swift */; };
+		D4826D36B95FAAC244DE90B4 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70993FAEAD9D3AF48CFDCBFB /* Localization.swift */; };
+		D6287F95EF87BD2E333A0409 /* FaceCaptureQualityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE92CDCBD8C39EF2B3067FD5 /* FaceCaptureQualityService.swift */; };
+		D68856E1698F3601E2181AC7 /* TimelapseWriterCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A69EA5B1221AD1FA88793E9 /* TimelapseWriterCompletion.swift */; };
+		D75A08DBEFC5C56DD2BF09D4 /* ChameoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3A3E0DCE56011532DDB25CB4 /* ChameoCore */; };
+		DF9A6A4792233C9505F5E840 /* Album.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FFBEEA0FB6E4899BAB17F7F /* Album.swift */; };
+		E845C43DF414E8839E83FCE4 /* ReminderRepeat.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6AE6E4486477BF042CAC8EC /* ReminderRepeat.swift */; };
+		EA1843D16F42BE1118871608 /* TimelapseImageRequestState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F9A40BFF08B5CBFFD93C30 /* TimelapseImageRequestState.swift */; };
+		EB55CB22E0D3B44291551DB7 /* ChameoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1881201D8785CE9799E7ED /* ChameoApp.swift */; };
+		ED177CDA0B977D8D0EDBB103 /* onboarding-portrait.png in Resources */ = {isa = PBXBuildFile; fileRef = C1E1991A8BCC70BC07156D07 /* onboarding-portrait.png */; };
+		EF99896566B9DE1274C3E9AA /* WidgetStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1D4368F793E2FDCB5BC4E0B /* WidgetStatus.swift */; };
+		F2D14C1EACA04BFBECB058DC /* DailyCaptureStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFC20AE0365CD6DF0F1961E8 /* DailyCaptureStatusTests.swift */; };
+		FA39F41471A7A182AB41184A /* TimelapseSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 742602C2BFDB676969DF0D3A /* TimelapseSelection.swift */; };
+		FC9524D6344B696790DBA6F1 /* PhoneTimelapse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 665680163397F06B2587D013 /* PhoneTimelapse.swift */; };
+		FDB2A231BFDB7AAE0ED0206A /* TimelapsePhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FED2A9D3E5A8E8F44F7520DA /* TimelapsePhotoLoader.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		38E914253226E982E871A634 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1069822318AA01B58A21041 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 603278A842CD8DA38CAC4E9B;
+			remoteInfo = ChameoWidget;
+		};
+		824203367FEA9E28D11873D8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1069822318AA01B58A21041 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2A489D4CEB40DA0F618DF494;
+			remoteInfo = Chameo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		83892AC25EC4FE2BEEF7AFFC /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8E95B4AF54FB6C2BD1D7CFFF /* ChameoWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1A8E887DAA21B73F7878BD36 /* Chameo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Chameo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DC405A6880FECAC7057147C /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		22A80D4E9768F1A60FED610F /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		25936AFD9D8002063622676C /* SelfieCountdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfieCountdown.swift; sourceTree = "<group>"; };
+		2C8E49DCDBD5C3221837BC8F /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		31FE3E5C37D2740F10B27B61 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		346CB2F65181580626252DA0 /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
+		37C7A1ECBE77F1404C7AAB12 /* ReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderService.swift; sourceTree = "<group>"; };
+		38B7D7F0786182EFC1000FF4 /* LocalPhotoDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPhotoDestination.swift; sourceTree = "<group>"; };
+		38F9A40BFF08B5CBFFD93C30 /* TimelapseImageRequestState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelapseImageRequestState.swift; sourceTree = "<group>"; };
+		3F9AD6F3BB86C3293701B6C8 /* LiveFramingAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveFramingAnalyzer.swift; sourceTree = "<group>"; };
+		43835FE04CE43BAF5F997413 /* TimelapseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelapseService.swift; sourceTree = "<group>"; };
+		48DD33CC9DB292027BBE155B /* ReminderSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSchedule.swift; sourceTree = "<group>"; };
+		4ECE00F163B68ED1F6A1013A /* TimelapseProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelapseProgress.swift; sourceTree = "<group>"; };
+		50C7CC06E504951E62405FE6 /* onboarding-story.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "onboarding-story.png"; sourceTree = "<group>"; };
+		5D6E172BB0E8680A3C12A633 /* PhotoOriginalRequestState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoOriginalRequestState.swift; sourceTree = "<group>"; };
+		5F3D19F9B6FE080A43B67857 /* ChameoCoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChameoCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		665680163397F06B2587D013 /* PhoneTimelapse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneTimelapse.swift; sourceTree = "<group>"; };
+		6A69EA5B1221AD1FA88793E9 /* TimelapseWriterCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelapseWriterCompletion.swift; sourceTree = "<group>"; };
+		6FFBEEA0FB6E4899BAB17F7F /* Album.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Album.swift; sourceTree = "<group>"; };
+		70993FAEAD9D3AF48CFDCBFB /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		738F4C1D81D81EC1BC153E99 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		742602C2BFDB676969DF0D3A /* TimelapseSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelapseSelection.swift; sourceTree = "<group>"; };
+		75533321378984CB9099B34A /* CalendarDayIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayIndicator.swift; sourceTree = "<group>"; };
+		7683D591471D557A546C901F /* FaceAlignmentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceAlignmentService.swift; sourceTree = "<group>"; };
+		7DEB63F7386BD80940180CD5 /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		8312F416E3D3D5667385D60A /* TimelapseExportOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelapseExportOptions.swift; sourceTree = "<group>"; };
+		9F31CCB68F0142E145145043 /* LocalPhotoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPhotoStore.swift; sourceTree = "<group>"; };
+		A58E38B6892F284DF132DDA2 /* ChameoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ChameoCore; path = ../../Packages/ChameoCore; sourceTree = SOURCE_ROOT; };
+		A61D1447D53C7CFA4A85144C /* LocalPhotoFolderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalPhotoFolderAccess.swift; sourceTree = "<group>"; };
+		AC60F6EB858ED78D9AFA248A /* PhoneSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSettings.swift; sourceTree = "<group>"; };
+		B16497EA3625EEAFA832038D /* PhoneReminderSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneReminderSettings.swift; sourceTree = "<group>"; };
+		BCF6FB41DC46285226A641DE /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C1E1991A8BCC70BC07156D07 /* onboarding-portrait.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "onboarding-portrait.png"; sourceTree = "<group>"; };
+		C83ADF37A1CADF1542E914F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CBE83094622F7AA9991BD139 /* ChameoWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ChameoWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CF2E5F9E57525570308349E3 /* AppDistribution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDistribution.swift; sourceTree = "<group>"; };
+		D19E7668587E36CAEF46DCAC /* ChameoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChameoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D2E1772A29F1996BE8FBD25C /* LiveFramingGuidance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveFramingGuidance.swift; sourceTree = "<group>"; };
+		D6AE6E4486477BF042CAC8EC /* ReminderRepeat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderRepeat.swift; sourceTree = "<group>"; };
+		DCB26CA494AC4BAF55EAB613 /* ReminderNotificationCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderNotificationCenter.swift; sourceTree = "<group>"; };
+		DE99F34D5B523FB9881C95B0 /* DailyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWidget.swift; sourceTree = "<group>"; };
+		DFC20AE0365CD6DF0F1961E8 /* DailyCaptureStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyCaptureStatusTests.swift; sourceTree = "<group>"; };
+		E1D4368F793E2FDCB5BC4E0B /* WidgetStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetStatus.swift; sourceTree = "<group>"; };
+		E4946A55A228B201D4AB2E06 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		E5EEEC10C01743E9D72AC13B /* ChameoAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChameoAsset.swift; sourceTree = "<group>"; };
+		E7688FE2C24E51D5E2147089 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E78050C4F1F98BAE276070AD /* CaptureQualityHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureQualityHistoryStore.swift; sourceTree = "<group>"; };
+		E915C2499C1D1BDF880D3ADD /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		E96FB08741CACB306E7692CC /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		ED14D8F9780C8E226CFF18B1 /* ReminderNotificationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderNotificationPlan.swift; sourceTree = "<group>"; };
+		EDA2BDA426DA14AE647008BE /* ChameoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChameoUITests.swift; sourceTree = "<group>"; };
+		EE0213EB65E2692BF2E472DA /* PhoneOnboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneOnboarding.swift; sourceTree = "<group>"; };
+		EE92CDCBD8C39EF2B3067FD5 /* FaceCaptureQualityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceCaptureQualityService.swift; sourceTree = "<group>"; };
+		F02098CC5BFD5B4296CC28A0 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		FED2A9D3E5A8E8F44F7520DA /* TimelapsePhotoLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelapsePhotoLoader.swift; sourceTree = "<group>"; };
+		FF1881201D8785CE9799E7ED /* ChameoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChameoApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DE92A801B842B2A139595AE2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D75A08DBEFC5C56DD2BF09D4 /* ChameoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA16C2F2144E542A15CCD980 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C87D3A4A18B3E123D7CDFEB0 /* ChameoCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E3B3E239541C0E7DA25FE3C = {
+			isa = PBXGroup;
+			children = (
+				9760DBAAADB1C719C354B7BA /* Chameo */,
+				6A9980EF790E6799095DADFA /* ChameoCoreTests */,
+				C95DE765DD1ABEB9A8977C36 /* Localization */,
+				AB73A68C0A13DBF046C825DC /* Models */,
+				648060691ED48EB74C8BE8C5 /* Onboarding */,
+				61CC43BEE6B3BBBE52A0D0A4 /* Packages */,
+				E37A8491EEB1087C9AE6CF1F /* Services */,
+				9BD2C70856E168F14EA556E9 /* Shared */,
+				B229496A5DFA6CA9CA2F9FAF /* Stores */,
+				FDB85173A408EA4115F3C3A8 /* Support */,
+				97AC0BD14FFA575C6E0E1E41 /* Tests */,
+				A8812EB197C7B417BB76F83C /* Views */,
+				45C8BD71B14AC626566D6E70 /* Widget */,
+				E3D7B5F266F0EBA1D16EB903 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		45C8BD71B14AC626566D6E70 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				DE99F34D5B523FB9881C95B0 /* DailyWidget.swift */,
+				E7688FE2C24E51D5E2147089 /* Info.plist */,
+				1DC405A6880FECAC7057147C /* Widget.entitlements */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		61CC43BEE6B3BBBE52A0D0A4 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				A58E38B6892F284DF132DDA2 /* ChameoCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		648060691ED48EB74C8BE8C5 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				C1E1991A8BCC70BC07156D07 /* onboarding-portrait.png */,
+				50C7CC06E504951E62405FE6 /* onboarding-story.png */,
+			);
+			name = Onboarding;
+			path = ../../Sources/Chameo/Resources/Onboarding;
+			sourceTree = "<group>";
+		};
+		6A9980EF790E6799095DADFA /* ChameoCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				DFC20AE0365CD6DF0F1961E8 /* DailyCaptureStatusTests.swift */,
+			);
+			name = ChameoCoreTests;
+			path = ../../Packages/ChameoCore/Tests/ChameoCoreTests;
+			sourceTree = "<group>";
+		};
+		9760DBAAADB1C719C354B7BA /* Chameo */ = {
+			isa = PBXGroup;
+			children = (
+				6FFBEEA0FB6E4899BAB17F7F /* Album.swift */,
+				C83ADF37A1CADF1542E914F2 /* Assets.xcassets */,
+				346CB2F65181580626252DA0 /* Camera.swift */,
+				FF1881201D8785CE9799E7ED /* ChameoApp.swift */,
+				738F4C1D81D81EC1BC153E99 /* Info.plist */,
+				7DEB63F7386BD80940180CD5 /* Library.swift */,
+				EE0213EB65E2692BF2E472DA /* PhoneOnboarding.swift */,
+				B16497EA3625EEAFA832038D /* PhoneReminderSettings.swift */,
+				AC60F6EB858ED78D9AFA248A /* PhoneSettings.swift */,
+				665680163397F06B2587D013 /* PhoneTimelapse.swift */,
+			);
+			path = Chameo;
+			sourceTree = "<group>";
+		};
+		97AC0BD14FFA575C6E0E1E41 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				EDA2BDA426DA14AE647008BE /* ChameoUITests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		9BD2C70856E168F14EA556E9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E1D4368F793E2FDCB5BC4E0B /* WidgetStatus.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A8812EB197C7B417BB76F83C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				75533321378984CB9099B34A /* CalendarDayIndicator.swift */,
+			);
+			name = Views;
+			path = ../../Sources/Chameo/Views;
+			sourceTree = "<group>";
+		};
+		AB73A68C0A13DBF046C825DC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E5EEEC10C01743E9D72AC13B /* ChameoAsset.swift */,
+				D2E1772A29F1996BE8FBD25C /* LiveFramingGuidance.swift */,
+				ED14D8F9780C8E226CFF18B1 /* ReminderNotificationPlan.swift */,
+				D6AE6E4486477BF042CAC8EC /* ReminderRepeat.swift */,
+				48DD33CC9DB292027BBE155B /* ReminderSchedule.swift */,
+				25936AFD9D8002063622676C /* SelfieCountdown.swift */,
+				8312F416E3D3D5667385D60A /* TimelapseExportOptions.swift */,
+				4ECE00F163B68ED1F6A1013A /* TimelapseProgress.swift */,
+				742602C2BFDB676969DF0D3A /* TimelapseSelection.swift */,
+			);
+			name = Models;
+			path = ../../Sources/Chameo/Models;
+			sourceTree = "<group>";
+		};
+		B229496A5DFA6CA9CA2F9FAF /* Stores */ = {
+			isa = PBXGroup;
+			children = (
+				9F31CCB68F0142E145145043 /* LocalPhotoStore.swift */,
+			);
+			name = Stores;
+			path = ../../Sources/Chameo/Stores;
+			sourceTree = "<group>";
+		};
+		C95DE765DD1ABEB9A8977C36 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				BE337D4B94E61F9BBCFA0F1B /* InfoPlist.strings */,
+				D32738E3AB020CF6503B07B5 /* Localizable.strings */,
+			);
+			name = Localization;
+			path = ../../Sources/Chameo/Resources/Localization;
+			sourceTree = "<group>";
+		};
+		E37A8491EEB1087C9AE6CF1F /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E78050C4F1F98BAE276070AD /* CaptureQualityHistoryStore.swift */,
+				7683D591471D557A546C901F /* FaceAlignmentService.swift */,
+				EE92CDCBD8C39EF2B3067FD5 /* FaceCaptureQualityService.swift */,
+				3F9AD6F3BB86C3293701B6C8 /* LiveFramingAnalyzer.swift */,
+				38B7D7F0786182EFC1000FF4 /* LocalPhotoDestination.swift */,
+				A61D1447D53C7CFA4A85144C /* LocalPhotoFolderAccess.swift */,
+				E915C2499C1D1BDF880D3ADD /* LocationService.swift */,
+				5D6E172BB0E8680A3C12A633 /* PhotoOriginalRequestState.swift */,
+				DCB26CA494AC4BAF55EAB613 /* ReminderNotificationCenter.swift */,
+				37C7A1ECBE77F1404C7AAB12 /* ReminderService.swift */,
+				38F9A40BFF08B5CBFFD93C30 /* TimelapseImageRequestState.swift */,
+				FED2A9D3E5A8E8F44F7520DA /* TimelapsePhotoLoader.swift */,
+				43835FE04CE43BAF5F997413 /* TimelapseService.swift */,
+				6A69EA5B1221AD1FA88793E9 /* TimelapseWriterCompletion.swift */,
+			);
+			name = Services;
+			path = ../../Sources/Chameo/Services;
+			sourceTree = "<group>";
+		};
+		E3D7B5F266F0EBA1D16EB903 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A8E887DAA21B73F7878BD36 /* Chameo.app */,
+				5F3D19F9B6FE080A43B67857 /* ChameoCoreTests.xctest */,
+				D19E7668587E36CAEF46DCAC /* ChameoUITests.xctest */,
+				CBE83094622F7AA9991BD139 /* ChameoWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FDB85173A408EA4115F3C3A8 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				CF2E5F9E57525570308349E3 /* AppDistribution.swift */,
+				31FE3E5C37D2740F10B27B61 /* AppPreferences.swift */,
+				70993FAEAD9D3AF48CFDCBFB /* Localization.swift */,
+			);
+			name = Support;
+			path = ../../Sources/Chameo/Support;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0A3C9D2EDCFC86E945F3796B /* ChameoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E43D2F5F2322F684D2909625 /* Build configuration list for PBXNativeTarget "ChameoUITests" */;
+			buildPhases = (
+				AC82EBB7D3C2D7AC3E89EDEC /* Sources */,
+				24A4ECFEF2003343B32984A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1E647226EC86AA7CED20D161 /* PBXTargetDependency */,
+			);
+			name = ChameoUITests;
+			packageProductDependencies = (
+			);
+			productName = ChameoUITests;
+			productReference = D19E7668587E36CAEF46DCAC /* ChameoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		2A489D4CEB40DA0F618DF494 /* Chameo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C939EE64F4D8669355C5930 /* Build configuration list for PBXNativeTarget "Chameo" */;
+			buildPhases = (
+				1EE254F77D4EFC487D27493C /* Sources */,
+				F1C2B27C6A8DD0173608846A /* Resources */,
+				DE92A801B842B2A139595AE2 /* Frameworks */,
+				83892AC25EC4FE2BEEF7AFFC /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				49B95EE88C47BF928C6F610D /* PBXTargetDependency */,
+			);
+			name = Chameo;
+			packageProductDependencies = (
+				3A3E0DCE56011532DDB25CB4 /* ChameoCore */,
+			);
+			productName = Chameo;
+			productReference = 1A8E887DAA21B73F7878BD36 /* Chameo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		603278A842CD8DA38CAC4E9B /* ChameoWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF0A9D5F7A7F6C2D8DA14BF7 /* Build configuration list for PBXNativeTarget "ChameoWidget" */;
+			buildPhases = (
+				F2A8DBADF3584350F9D4B638 /* Sources */,
+				8B6966356AC7946B84FEF4A3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChameoWidget;
+			packageProductDependencies = (
+			);
+			productName = ChameoWidget;
+			productReference = CBE83094622F7AA9991BD139 /* ChameoWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		AA508DEBD63F1E2A951C52FB /* ChameoCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 102C38854DDB2B6FC4E8D67F /* Build configuration list for PBXNativeTarget "ChameoCoreTests" */;
+			buildPhases = (
+				2005BAA6CEFE9A58BF99437C /* Sources */,
+				EA16C2F2144E542A15CCD980 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChameoCoreTests;
+			packageProductDependencies = (
+				9CFEEB779B6490E97ECEBC5E /* ChameoCore */,
+			);
+			productName = ChameoCoreTests;
+			productReference = 5F3D19F9B6FE080A43B67857 /* ChameoCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1069822318AA01B58A21041 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0A3C9D2EDCFC86E945F3796B = {
+						TestTargetID = 2A489D4CEB40DA0F618DF494;
+					};
+				};
+			};
+			buildConfigurationList = 70D820FFE5B6F0EDCBE3A4A9 /* Build configuration list for PBXProject "Chameo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = 1E3B3E239541C0E7DA25FE3C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				08E712A732A283D664D2C977 /* XCLocalSwiftPackageReference "../../Packages/ChameoCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E3D7B5F266F0EBA1D16EB903 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2A489D4CEB40DA0F618DF494 /* Chameo */,
+				603278A842CD8DA38CAC4E9B /* ChameoWidget */,
+				AA508DEBD63F1E2A951C52FB /* ChameoCoreTests */,
+				0A3C9D2EDCFC86E945F3796B /* ChameoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		24A4ECFEF2003343B32984A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EDCEEC209DE41A13181790C /* onboarding-portrait.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B6966356AC7946B84FEF4A3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1CD296AF4D783C068BF701F8 /* InfoPlist.strings in Resources */,
+				7E6F9AB31F963CF75CB45F7C /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1C2B27C6A8DD0173608846A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50D7C22EE135D3C6A27A2D35 /* Assets.xcassets in Resources */,
+				6DEC3C4DABC109933D47DCB4 /* InfoPlist.strings in Resources */,
+				5CE5BE901ADE724F259B2438 /* Localizable.strings in Resources */,
+				ED177CDA0B977D8D0EDBB103 /* onboarding-portrait.png in Resources */,
+				BE17F0EE804A2C220D124089 /* onboarding-story.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1EE254F77D4EFC487D27493C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF9A6A4792233C9505F5E840 /* Album.swift in Sources */,
+				66041C9AC41552F93A861596 /* AppDistribution.swift in Sources */,
+				2F313D304FD14CCF97894181 /* AppPreferences.swift in Sources */,
+				223674B965ED5B7FDA7543FD /* CalendarDayIndicator.swift in Sources */,
+				532723AFBDECA884D5FD9F79 /* Camera.swift in Sources */,
+				247BD67E862520663F73AC77 /* CaptureQualityHistoryStore.swift in Sources */,
+				EB55CB22E0D3B44291551DB7 /* ChameoApp.swift in Sources */,
+				9388AB0C689742305999133E /* ChameoAsset.swift in Sources */,
+				BF4DD7E5A594E6F243A81329 /* FaceAlignmentService.swift in Sources */,
+				D6287F95EF87BD2E333A0409 /* FaceCaptureQualityService.swift in Sources */,
+				ABCDA6D33B577E1F3647EB12 /* Library.swift in Sources */,
+				2508E84F1CC8FDFE0FC09451 /* LiveFramingAnalyzer.swift in Sources */,
+				83ACAE75B655863E437F94E1 /* LiveFramingGuidance.swift in Sources */,
+				5700A8CA0367A0CAE88E7604 /* LocalPhotoDestination.swift in Sources */,
+				6B9D8148A491293221162879 /* LocalPhotoFolderAccess.swift in Sources */,
+				999739B5BEC053D8F5BE9DA9 /* LocalPhotoStore.swift in Sources */,
+				D4826D36B95FAAC244DE90B4 /* Localization.swift in Sources */,
+				4670E5CFABFC32C07985331A /* LocationService.swift in Sources */,
+				949DBEB5CF5058D916703E19 /* PhoneOnboarding.swift in Sources */,
+				29D8356A9EC0ED7BCA28B6F2 /* PhoneReminderSettings.swift in Sources */,
+				1A2D7DF27B8B5BD24BEA57D3 /* PhoneSettings.swift in Sources */,
+				FC9524D6344B696790DBA6F1 /* PhoneTimelapse.swift in Sources */,
+				9863CDA75844FCAF14A7586E /* PhotoOriginalRequestState.swift in Sources */,
+				C9813FAB09C63E6363B5C982 /* ReminderNotificationCenter.swift in Sources */,
+				2666A231DAE66ADA5B489E5A /* ReminderNotificationPlan.swift in Sources */,
+				E845C43DF414E8839E83FCE4 /* ReminderRepeat.swift in Sources */,
+				199159BB1AC726FA6F95202C /* ReminderSchedule.swift in Sources */,
+				761FDCFFD94DD800E0D72DB1 /* ReminderService.swift in Sources */,
+				4CF1B482186FC690B211019F /* SelfieCountdown.swift in Sources */,
+				9A085731B5C4C76897B5AEE3 /* TimelapseExportOptions.swift in Sources */,
+				EA1843D16F42BE1118871608 /* TimelapseImageRequestState.swift in Sources */,
+				FDB2A231BFDB7AAE0ED0206A /* TimelapsePhotoLoader.swift in Sources */,
+				84E6B17EB491E7D2D3E8717D /* TimelapseProgress.swift in Sources */,
+				FA39F41471A7A182AB41184A /* TimelapseSelection.swift in Sources */,
+				B2B0D6873DE0937D7014CE4D /* TimelapseService.swift in Sources */,
+				D68856E1698F3601E2181AC7 /* TimelapseWriterCompletion.swift in Sources */,
+				0301DCB2AD5889E035CCEA6E /* WidgetStatus.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2005BAA6CEFE9A58BF99437C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2D14C1EACA04BFBECB058DC /* DailyCaptureStatusTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AC82EBB7D3C2D7AC3E89EDEC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14FADF3B3095950DF925AE09 /* ChameoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2A8DBADF3584350F9D4B638 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1E73DE4D36E567A67BC5B8B /* DailyWidget.swift in Sources */,
+				EF99896566B9DE1274C3E9AA /* WidgetStatus.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1E647226EC86AA7CED20D161 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2A489D4CEB40DA0F618DF494 /* Chameo */;
+			targetProxy = 824203367FEA9E28D11873D8 /* PBXContainerItemProxy */;
+		};
+		49B95EE88C47BF928C6F610D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 603278A842CD8DA38CAC4E9B /* ChameoWidget */;
+			targetProxy = 38E914253226E982E871A634 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		BE337D4B94E61F9BBCFA0F1B /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F02098CC5BFD5B4296CC28A0 /* en */,
+				E96FB08741CACB306E7692CC /* zh-Hans */,
+				BCF6FB41DC46285226A641DE /* zh-Hant */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		D32738E3AB020CF6503B07B5 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				E4946A55A228B201D4AB2E06 /* en */,
+				2C8E49DCDBD5C3221837BC8F /* zh-Hans */,
+				22A80D4E9768F1A60FED610F /* zh-Hant */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		14E7ECFE4B2BEB47A3D0A1DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Chameo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Chameo;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a selfie for your Chameo album.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Add your location to saved photos when you enable location tagging.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Save your selfies and show your Chameo album by day.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CHAMEO_APP_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		1A9C6F83ADDF974E899F8421 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.robertu.Chameo.iPhoneUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Chameo;
+			};
+			name = Release;
+		};
+		5E2D319D40EA99935114558B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CHAMEO_APP_ID = com.robertu.Chameo.iPhoneTest;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6685C69999D3D6C8CBA5354C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Chameo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Chameo;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a selfie for your Chameo album.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Add your location to saved photos when you enable location tagging.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Save your selfies and show your Chameo album by day.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CHAMEO_APP_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		68E3F0449C7125C2C0413597 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CHAMEO_APP_ID = com.robertu.Chameo.iPhoneTest;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		87BC229C3326EAFAA5D8AE68 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CHAMEO_APP_ID).widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A40AFBB1FA43F10B09F1BD30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.robertu.Chameo.iPhoneCoreTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A5C0CB613AE8B51D7338680B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(CHAMEO_APP_ID).widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BE3B592F7F8644CC03003A1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.robertu.Chameo.iPhoneUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Chameo;
+			};
+			name = Debug;
+		};
+		CBDE7BEAD58B12D229B324F8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.robertu.Chameo.iPhoneCoreTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		102C38854DDB2B6FC4E8D67F /* Build configuration list for PBXNativeTarget "ChameoCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A40AFBB1FA43F10B09F1BD30 /* Debug */,
+				CBDE7BEAD58B12D229B324F8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6C939EE64F4D8669355C5930 /* Build configuration list for PBXNativeTarget "Chameo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6685C69999D3D6C8CBA5354C /* Debug */,
+				14E7ECFE4B2BEB47A3D0A1DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		70D820FFE5B6F0EDCBE3A4A9 /* Build configuration list for PBXProject "Chameo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E2D319D40EA99935114558B /* Debug */,
+				68E3F0449C7125C2C0413597 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AF0A9D5F7A7F6C2D8DA14BF7 /* Build configuration list for PBXNativeTarget "ChameoWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87BC229C3326EAFAA5D8AE68 /* Debug */,
+				A5C0CB613AE8B51D7338680B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E43D2F5F2322F684D2909625 /* Build configuration list for PBXNativeTarget "ChameoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BE3B592F7F8644CC03003A1D /* Debug */,
+				1A9C6F83ADDF974E899F8421 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		08E712A732A283D664D2C977 /* XCLocalSwiftPackageReference "../../Packages/ChameoCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/ChameoCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3A3E0DCE56011532DDB25CB4 /* ChameoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ChameoCore;
+		};
+		9CFEEB779B6490E97ECEBC5E /* ChameoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ChameoCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A1069822318AA01B58A21041 /* Project object */;
+}

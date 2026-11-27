@@ -1,3 +1,4 @@
+import ChameoCore
 import AppKit
 import SwiftUI
 
@@ -207,26 +208,17 @@ private struct CalendarDayCell: View {
 
     var body: some View {
         Button(action: onSelect) {
-            ZStack {
-                Circle()
-                    .fill(backgroundColor)
-                    .frame(width: 28, height: 28)
-
-                Circle()
-                    .stroke(isFocused ? Color.accentColor : Color.clear, lineWidth: 1)
-                    .frame(width: 28, height: 28)
-
-                VStack(spacing: 1) {
-                    Text(date.formatted(.dateTime.day()))
-                        .font(.caption)
-                        .fontWeight(Calendar.current.isDateInToday(date) ? .semibold : .regular)
-
-                    CalendarStatusDot(status: status)
+            CalendarDayIndicator(date: date, status: status, isSelected: isSelected, diameter: 28)
+                .font(.caption)
+                .background {
+                    if isHovered && !isSelected { Circle().fill(Color.secondary.opacity(0.08)) }
                 }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 28)
-            .contentShape(Rectangle())
+                .overlay {
+                    if isFocused { Circle().stroke(Color.accentColor, lineWidth: 1) }
+                }
+                .frame(maxWidth: .infinity)
+                .frame(height: 28)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(status == .future)
@@ -239,51 +231,6 @@ private struct CalendarDayCell: View {
         .accessibilityLabel(DateFormatters.completeDate.string(from: date))
         .accessibilityValue(status.accessibilityDescription)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    private var backgroundColor: Color {
-        if isSelected {
-            return Color.accentColor.opacity(contrast == .increased ? 0.3 : 0.16)
-        }
-        if isHovered {
-            return Color.secondary.opacity(0.08)
-        }
-        return .clear
-    }
-}
-
-private struct CalendarStatusDot: View {
-    let status: DailyCaptureStatus
-
-    var body: some View {
-        Circle()
-            .fill(fillColor)
-            .overlay {
-                Circle()
-                    .stroke(strokeColor, lineWidth: status == .missed ? 1 : 0)
-            }
-            .frame(width: 6, height: 6)
-            .accessibilityHidden(true)
-    }
-
-    private var fillColor: Color {
-        switch status {
-        case .captured:
-            return .green
-        case .pendingToday:
-            return .orange
-        case .missed, .future, .outsideTracking, .unknown:
-            return .clear
-        }
-    }
-
-    private var strokeColor: Color {
-        switch status {
-        case .missed:
-            return Color(nsColor: .secondaryLabelColor)
-        case .captured, .pendingToday, .future, .outsideTracking, .unknown:
-            return .clear
-        }
     }
 }
 

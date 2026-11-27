@@ -45,7 +45,7 @@ The app is intentionally small: click the camera icon in the menu bar, take a ph
 
 ## Local Photo Copies
 
-**Keep Local Copies** is on by default for new installations.
+**Keep Local Copies** defaults to on for new Mac installations and off for new iPhone installations.
 Chameo uses the fixed `~/Pictures/Chameo` folder; the test app uses
 `~/Pictures/Chameo (test)` and has separate preferences. Settings → Photos shows
 the location and offers **Open Folder**. The folder is created when needed.
@@ -72,6 +72,12 @@ Trash failure shows a warning without undoing the Photos deletion.
 Local folder failures show a warning without undoing a successful Photos
 save or timelapse export. Offline export requires the selected photos to remain
 available locally and to match their current Photos versions.
+
+## iPhone trial
+
+Open [the iPhone Xcode project](Apps/iOS/Chameo.xcodeproj), choose the **Chameo** scheme and select your iPhone. Select your team for both **Chameo** and **ChameoWidget** in Signing & Capabilities. Set the project build setting `CHAMEO_APP_ID` to your unique app identifier so the widget identifier and shared keychain group follow it. Enable Developer Mode on the phone and run the scheme. The target supports iOS 18 and later and uses the system tab bar appearance for the installed OS.
+
+The three-page welcome introduces Camera, Library, and permission choices. Reopen it from Settings. Captures default to **Chameo (iPhone Test)**. Settings includes appearance, language, assisted capture, reminders, album selection, location, and local copies in Files. Open **Timelapse** in Library to play, share, or save a square MP4. The optional daily widget opens Camera or today’s Library. The front camera requires a physical device. Re-run the app from Xcode when free provisioning expires. See the [screen designs and trial checklist](docs/iphone-plan.md).
 
 ## Quick Start
 

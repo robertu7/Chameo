@@ -1,3 +1,4 @@
+import ChameoCore
 import AppKit
 import Photos
 import ServiceManagement

@@ -267,6 +267,62 @@ final class LiveFramingGuidanceTests: XCTestCase {
         }
     }
 
+    func testOvalUsesFaceCenterAcrossPortraitAspectFillCrop() {
+        let preview = CGSize(width: 402, height: 874)
+        let guide = FaceGuideGeometry.rect(in: preview)
+        let source = CGSize(width: 1080, height: 1440)
+        let scaledWidth = source.width * preview.height / source.height
+        let cases: [(CGFloat, LiveFramingGuidanceState)] = [
+            (0, .ready), (0.09, .ready), (-0.09, .ready),
+            (0.25, .adjusting(.moveHigher)), (-0.25, .adjusting(.moveLower))
+        ]
+        for (offset, expected) in cases {
+            let midY = guide.midY + guide.height * offset
+            let height = guide.height * 0.85
+            let bounds = CGRect(x: 0.5 - guide.width / scaledWidth / 2,
+                                y: 1 - (midY + height / 2) / preview.height,
+                                width: guide.width / scaledWidth, height: height / preview.height)
+            // A centered person's eyes can sit below the desktop eye band.
+            for eyeLine: CGFloat? in [1 - midY / preview.height, nil] {
+                let face = LiveFramingFaceObservation(boundingBox: bounds, eyeLineY: eyeLine)
+                let frame = LiveFramingFrame(pixelWidth: 1080, pixelHeight: 1440, faces: [face])
+                var evaluator = LiveFramingGuidanceEvaluator(verticalGuide: .oval)
+                var state = LiveFramingGuidanceState.neutral
+                for _ in 0..<6 {
+                    state = evaluator.evaluate(frame: frame, previewSize: preview, mirrored: true)
+                }
+                XCTAssertEqual(state, expected, "Vertical offset in guide heights: \(offset)")
+            }
+        }
+    }
+
+    func testOvalClearsCorrectionsOnReentryAndRequiresSustainedMovementToPrompt() {
+        let guide = FaceGuideGeometry.rect(in: previewSize)
+        var evaluator = LiveFramingGuidanceEvaluator(verticalGuide: .oval)
+        func sample(offset: CGFloat) -> LiveFramingGuidanceState {
+            let face = observation(previewCenterX: guide.midX, previewWidth: guide.width,
+                                   eyeLineOffset: offset * guide.height)
+            return evaluator.evaluate(frame: directFrame(face: face), previewSize: previewSize, mirrored: true)
+        }
+        for _ in 0..<3 { _ = sample(offset: 0.32) }
+        XCTAssertEqual(sample(offset: 0.32), .adjusting(.moveHigher))
+        XCTAssertEqual(sample(offset: 0.12), .neutral)
+        XCTAssertTrue(evaluator.isInsideOval)
+
+        for _ in 0..<4 { _ = sample(offset: 0.12) }
+        XCTAssertEqual(sample(offset: 0.12), .ready)
+        // A steady face just outside the entry tolerance can remain framed.
+        for _ in 0..<5 { _ = sample(offset: 0.20) }
+        XCTAssertEqual(sample(offset: 0.20), .ready)
+
+        XCTAssertEqual(sample(offset: -0.32), .neutral)
+        XCTAssertEqual(sample(offset: -0.32), .neutral)
+        XCTAssertEqual(sample(offset: -0.32), .adjusting(.moveLower))
+        _ = evaluator.evaluate(frame: LiveFramingFrame(pixelWidth: 640, pixelHeight: 480, faces: []),
+                               previewSize: previewSize, mirrored: true)
+        XCTAssertFalse(evaluator.isInsideOval)
+    }
+
     func testCenteredFaceBecomesReadyAfterFourStableSamples() {
         var evaluator = LiveFramingGuidanceEvaluator()
         let frame = directFrame(

@@ -70,7 +70,11 @@ struct LiveFramingFaceGeometry: Equatable, Sendable {
 enum FaceGuideGeometry {
     static func rect(in size: CGSize) -> CGRect {
         // The oval represents the detected face at the capture distance.
+        #if os(iOS)
+        let width = min(size.width * 0.58, size.height * 0.49)
+        #else
         let width = min(size.width * 0.47, size.height * 0.40)
+        #endif
         let height = min(size.height * 0.75, width * 1.34)
         let originX = (size.width - width) / 2
         let originY = (size.height - height) / 2
@@ -158,6 +162,16 @@ enum LiveFramingGeometry {
 }
 
 struct LiveFramingGuidanceEvaluator {
+    enum VerticalGuide {
+        case eyeBand, oval
+    }
+
+    private let verticalGuide: VerticalGuide
+
+    init(verticalGuide: VerticalGuide = .eyeBand) {
+        self.verticalGuide = verticalGuide
+    }
+
     private static let smoothingFactor: CGFloat = 0.35
     private static let adjustmentSampleCount = 3
     private static let readySampleCount = 4
@@ -166,6 +180,7 @@ struct LiveFramingGuidanceEvaluator {
 
     private var smoothedFace: LiveFramingFaceGeometry?
     private var previousRawFace: LiveFramingFaceGeometry?
+    private(set) var isInsideOval = false
     private var committedState = LiveFramingGuidanceState.neutral
     private var pendingState: LiveFramingGuidanceState?
     private var pendingStateCount = 0
@@ -191,10 +206,9 @@ struct LiveFramingGuidanceEvaluator {
             mirrored: mirrored
         ) {
             let stable = isStable(face, previewSize: previewSize)
-            let smoothed = smooth(face)
             previousRawFace = face
             candidate = guidance(
-                for: smoothed,
+                for: verticalGuide == .oval ? face : smooth(face),
                 stable: stable,
                 previewSize: previewSize
             )
@@ -203,12 +217,17 @@ struct LiveFramingGuidanceEvaluator {
             candidate = .neutral
         }
 
+        if verticalGuide == .oval {
+            isInsideOval = candidate == .ready || candidate == .adjusting(.holdStill)
+            // Clear old directions immediately. A new direction
+            // or a green oval still needs consecutive agreeing samples.
+            if candidate != committedState { committedState = .neutral }
+        }
         return debounce(candidate)
     }
 
     mutating func reset() -> LiveFramingGuidanceState {
-        smoothedFace = nil
-        previousRawFace = nil
+        resetFaceTracking()
         committedState = .neutral
         pendingState = nil
         pendingStateCount = 0
@@ -216,6 +235,7 @@ struct LiveFramingGuidanceEvaluator {
     }
 
     private mutating func resetFaceTracking() {
+        isInsideOval = false
         smoothedFace = nil
         previousRawFace = nil
     }
@@ -276,7 +296,14 @@ struct LiveFramingGuidanceEvaluator {
         previewSize: CGSize
     ) -> LiveFramingGuidanceState {
         let guideRect = FaceGuideGeometry.rect(in: previewSize)
-        let faceWidthRange = FaceGuideGeometry.faceWidthRange(in: previewSize)
+        var faceWidthRange = FaceGuideGeometry.faceWidthRange(in: previewSize)
+        var horizontalTolerance = FaceGuideGeometry.centerTolerance(in: previewSize)
+        if verticalGuide == .oval {
+            // Once framed, leave room for small head movements and detector jitter.
+            let widthTolerance = isInsideOval ? 0.25 : 0.20
+            faceWidthRange = (guideRect.width * (1 - widthTolerance))...(guideRect.width * (1 + widthTolerance))
+            horizontalTolerance = guideRect.width * (isInsideOval ? 0.18 : 0.14)
+        }
 
         if face.boundingBox.width < faceWidthRange.lowerBound {
             return .adjusting(.moveCloser)
@@ -285,16 +312,25 @@ struct LiveFramingGuidanceEvaluator {
             return .adjusting(.moveBack)
         }
         if abs(face.boundingBox.midX - guideRect.midX)
-            > FaceGuideGeometry.centerTolerance(in: previewSize) {
+            > horizontalTolerance {
             return .adjusting(.moveTowardCenter)
         }
 
-        let targetEyeLine = FaceGuideGeometry.eyeLineY(in: previewSize)
-        let eyeTolerance = FaceGuideGeometry.eyeLineTolerance(in: previewSize)
-        if face.eyeLineY > targetEyeLine + eyeTolerance {
+        let offset: CGFloat
+        let tolerance: CGFloat
+        switch verticalGuide {
+        case .oval:
+            // The phone shows an oval. Judge the whole face against that visible target.
+            offset = face.boundingBox.midY - guideRect.midY
+            tolerance = guideRect.height * (isInsideOval ? 0.23 : 0.18)
+        case .eyeBand:
+            offset = face.eyeLineY - FaceGuideGeometry.eyeLineY(in: previewSize)
+            tolerance = FaceGuideGeometry.eyeLineTolerance(in: previewSize)
+        }
+        if offset > tolerance {
             return .adjusting(.moveHigher)
         }
-        if face.eyeLineY < targetEyeLine - eyeTolerance {
+        if offset < -tolerance {
             return .adjusting(.moveLower)
         }
         if !stable {

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Chameo
+import ChameoCore
 
 final class DailyCaptureStatusTests: XCTestCase {
     private var calendar: Calendar {

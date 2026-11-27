@@ -54,8 +54,8 @@ struct PhotosTimelapsePhotoSource: TimelapsePhotoSource {
     }
 
     private func asset(for identifier: String) throws -> PHAsset {
-        let status = PhotoLibraryService.authorizationStatus()
-        guard status == .authorized || status == .limited else { throw PhotoLibraryError.notAuthorized }
+        let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        guard status == .authorized || status == .limited else { throw CocoaError(.fileReadNoPermission) }
         guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [identifier], options: nil).firstObject else {
             throw TimelapseError.imageUnavailable
         }

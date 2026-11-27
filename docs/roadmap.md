@@ -18,6 +18,9 @@ repeat workflow checks when relevant behavior changes.
 
 ## Later
 
+The [iPhone design and implementation plan](iphone-plan.md) covers the personal
+device trial, screen designs, shared Swift package, and platform-specific code.
+
 ### Capture Experience
 
 - Reconsider a previous-selfie ghost overlay if the current face guide and
